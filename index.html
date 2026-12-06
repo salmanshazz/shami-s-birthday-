@@ -1,0 +1,972 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ponnu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#ff8fa3;
+  --purple:#c988ff;
+  --bg:#120526;
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  min-height:100vh;
+  background:radial-gradient(circle at center,#35134c,#120526);
+  color:white;
+  font-family:'Nunito',sans-serif;
+  overflow:hidden;
+}
+
+#canvas-bg,#canvas-confetti {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+#canvas-bg {z-index:-1;}
+#canvas-confetti {z-index:99;}
+
+.screen {
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  overflow-y:auto;
+  transition:opacity .7s,transform .7s;
+}
+
+.hidden {
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.85) translateY(30px);
+}
+
+.active {
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1);
+}
+
+.glass-card {
+  width:92%;
+  max-width:430px;
+  padding:30px 24px;
+  text-align:center;
+  background:rgba(255,255,255,.09);
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:28px;
+  box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+h1,h2 {
+  font-family:'Sacramento',cursive;
+  font-size:3rem;
+  line-height:1.2;
+  margin-bottom:12px;
+  background:linear-gradient(to right,#fff,#ffc3d2);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+p {
+  color:#eee0ed;
+  font-size:1rem;
+  line-height:1.7;
+}
+
+.btn {
+  margin-top:22px;
+  padding:13px 32px;
+  border:0;
+  border-radius:50px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:white;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 5px 20px rgba(255,111,174,.4);
+}
+
+.btn:active {transform:scale(.95);}
+
+.music-btn {
+  position:fixed;
+  top:18px;
+  right:18px;
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  z-index:100;
+}
+
+/* PASSWORD */
+
+.lock-icon {
+  font-size:55px;
+  margin-bottom:15px;
+}
+
+.password-input {
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.12);
+  color:white;
+  font-size:18px;
+  text-align:center;
+  letter-spacing:5px;
+  outline:none;
+}
+
+.password-input::placeholder {
+  color:rgba(255,255,255,.5);
+  letter-spacing:2px;
+}
+
+#error {
+  color:#ff9eae;
+  font-size:.9rem;
+  margin-top:12px;
+  min-height:20px;
+}
+
+/* COUNTDOWN */
+
+#count-num {
+  font-size:6rem;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% {transform:scale(1.2);}
+}
+
+/* GIFT */
+
+.gift-box {
+  font-size:85px;
+  display:inline-block;
+  margin:20px;
+  cursor:pointer;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-15px);}
+}
+
+.shake {animation:shake .4s infinite;}
+
+@keyframes shake {
+  25% {transform:rotate(7deg);}
+  75% {transform:rotate(-7deg);}
+}
+
+/* CAKE */
+
+.cake-container {
+  position:relative;
+  width:200px;
+  height:220px;
+  margin:20px auto;
+}
+
+.cake-main {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:180px;
+  height:110px;
+  background:linear-gradient(#633b29,#2e160b);
+  border-radius:20px;
+}
+
+.cake-icing {
+  position:absolute;
+  bottom:90px;
+  left:50%;
+  transform:translateX(-50%);
+  width:180px;
+  height:45px;
+  background:#f7eadc;
+  border-radius:20px;
+  z-index:2;
+}
+
+.cake-icing:after {
+  content:"";
+  position:absolute;
+  top:28px;
+  left:50%;
+  transform:translateX(-50%);
+  width:35px;
+  height:30px;
+  background:#f7eadc;
+  border-radius:0 0 18px 18px;
+}
+
+.candle {
+  position:absolute;
+  bottom:125px;
+  left:50%;
+  transform:translateX(-50%);
+  width:12px;
+  height:45px;
+  background:white;
+  border-radius:6px;
+  z-index:3;
+}
+
+.flame {
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  width:14px;
+  height:22px;
+  background:radial-gradient(ellipse at bottom,#fff3a0,#ffb300,#ff6a00);
+  border-radius:50%;
+  box-shadow:0 0 18px #ffb43c;
+  animation:flicker 1s infinite;
+  cursor:pointer;
+}
+
+@keyframes flicker {
+  50% {transform:translateX(-50%) scale(1.2);}
+}
+
+.flame.out {opacity:0;pointer-events:none;}
+
+/* BIRTHDAY WISH */
+
+.wish-card {
+  max-height:75vh;
+  overflow-y:auto;
+  text-align:left;
+  line-height:1.9;
+  font-size:1rem;
+  color:#f5eaf5;
+  padding:10px 4px;
+}
+
+.wish-card::-webkit-scrollbar {width:4px;}
+.wish-card::-webkit-scrollbar-thumb {
+  background:#c988ff;
+  border-radius:10px;
+}
+
+/* PHOTOS */
+
+.polaroid {
+  position:relative;
+  width:280px;
+  max-width:85vw;
+  height:350px;
+  padding:15px 15px 50px;
+  background:white;
+  border-radius:5px;
+  transform:rotate(-3deg);
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  cursor:pointer;
+}
+
+.polaroid img {
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:3px;
+  transition:opacity .3s;
+}
+
+.caption {
+  position:absolute;
+  bottom:10px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#333;
+  font-family:'Sacramento',cursive;
+  font-size:1.8rem;
+}
+
+/* VIDEOS */
+
+.video-card {
+  width:100%;
+  max-width:340px;
+  padding:12px;
+  margin:12px auto;
+  border-radius:18px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.video-card video {
+  display:block;
+  width:100%;
+  max-height:260px;
+  border-radius:12px;
+  background:#08030d;
+}
+
+.video-card p {
+  margin-top:8px;
+  font-size:.95rem;
+}
+
+.video-list {
+  width:100%;
+  max-height:55vh;
+  overflow-y:auto;
+}
+
+/* END */
+
+.end-heart {
+  font-size:55px;
+  animation:pulse 1.5s infinite;
+}
+
+@media(max-height:650px) {
+  .glass-card {padding:20px;}
+  h1,h2 {font-size:2.5rem;}
+  .cake-container {transform:scale(.85);margin:5px auto;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas-bg"></canvas>
+<canvas id="canvas-confetti"></canvas>
+
+<div class="music-btn" onclick="toggleMusic()" id="musicButton">🎵</div>
+
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="screen-password" class="screen active">
+  <div class="glass-card">
+
+    <div class="lock-icon">🔐</div>
+
+    <h1>A Little Secret</h1>
+
+    <p>Something special is waiting for you...</p>
+
+    <p style="font-size:.85rem;opacity:.7;margin-top:8px">
+      Only someone special can unlock this ♡
+    </p>
+
+    <input
+      type="password"
+      id="password"
+      class="password-input"
+      placeholder="Enter password"
+      maxlength="30"
+      autocomplete="off"
+    >
+
+    <p id="error"></p>
+
+    <button class="btn" onclick="unlock()">
+      Unlock My Surprise ❤️
+    </button>
+
+  </div>
+</div>
+
+<!-- WELCOME -->
+
+<div id="screen-welcome" class="screen hidden">
+  <div class="glass-card">
+
+    <div style="font-size:50px">✨</div>
+
+    <h1>Hey Ponnu!</h1>
+
+    <p>A little surprise for my favourite human...</p>
+
+    <p style="font-size:.85rem;opacity:.7;margin-top:10px">
+      Turn up your volume ♡
+    </p>
+
+    <button class="btn" onclick="startCountdown()">
+      Start Your Journey ✨
+    </button>
+
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+
+<div id="screen-countdown" class="screen hidden">
+  <div class="glass-card">
+    <h1 id="count-num">3</h1>
+    <p>Get ready, birthday girl! 💕</p>
+  </div>
+</div>
+
+<!-- GIFT -->
+
+<div id="screen-gift" class="screen hidden">
+  <div class="glass-card">
+
+    <h2>A Surprise For You!</h2>
+
+    <p>Because my favourite human deserves the best.</p>
+
+    <div class="gift-box" id="giftbox" onclick="openGift()">🎁</div>
+
+    <p style="font-size:.9rem;opacity:.7">Tap to open ♡</p>
+
+  </div>
+</div>
+
+<!-- CAKE -->
+
+<div id="screen-cake" class="screen hidden">
+  <div class="glass-card">
+
+    <h2>Happy 21st Birthday! 🎂</h2>
+
+    <p>Make a wish, Ponnu! ❤️</p>
+
+    <div class="cake-container">
+
+      <div class="cake-icing"></div>
+      <div class="cake-main"></div>
+
+      <div class="candle">
+        <div class="flame" id="flame" onclick="blowCandle()"></div>
+      </div>
+
+    </div>
+
+    <div id="wish-text">
+      <p><strong>Make a wish! ✨</strong></p>
+      <p style="font-size:.9rem">Tap the flame to blow it out.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- BIRTHDAY MESSAGE -->
+
+<div id="screen-wish" class="screen hidden">
+  <div class="glass-card">
+
+    <h1>For My Favourite Human ❤️</h1>
+
+    <div class="wish-card">
+      Happy Birthday to my favourite human! ❤️😭
+
+      <br><br>
+
+      May your life be filled with endless happiness, love, success and all the craziness you deserve.
+
+      <br><br>
+
+      May Allah fulfil all your beautiful dreams, bless you with endless happiness, protect you from every hardship and fill your life with love, peace and success.
+
+      May our friendship stay forever, even if our lesbian allegations never end! 😂😭❤️
+
+      love u endlessly wifey..🥹 !
+
+      Happy Birthday, my girl!
+
+      M, stay blessed stay crazy and never change, Allah always keep you smiling. Ameen! 🤍
+    </div>
+
+    <button class="btn" onclick="goTo('screen-gallery')">
+      Our Memories 📸
+    </button>
+
+  </div>
+</div>
+
+<!-- PHOTO GALLERY -->
+
+<div id="screen-gallery" class="screen hidden">
+
+  <h2>Little Memories ♡</h2>
+
+  <div class="polaroid" onclick="nextPhoto()">
+
+    <img id="photo-img" src="photo1.jpg" alt="Memory">
+
+    <div class="caption" id="photo-caption">My favourite girl ♡</div>
+
+  </div>
+
+  <p style="margin-top:25px;opacity:.7">
+    Tap the photo for next 🌷
+  </p>
+
+</div>
+
+<!-- VIDEO MEMORIES -->
+
+<div id="screen-videos" class="screen hidden">
+
+  <div class="glass-card">
+
+    <h1>Our Crazy Moments 😂</h1>
+
+    <p>A few moments worth watching again and again.</p>
+
+    <div class="video-list">
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="video1.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <p>Memory 01 ❤️</p>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="video2.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <p>Memory 02 🥹</p>
+      </div>
+
+      <div class="video-card">
+        <video controls playsinline preload="metadata">
+          <source src="video3.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+        <p>Memory 03 😂</p>
+      </div>
+
+    </div>
+
+    <button class="btn" onclick="goTo('screen-end')">
+      One Last Thing ❤️
+    </button>
+
+  </div>
+</div>
+
+<!-- FINAL SCREEN -->
+
+<div id="screen-end" class="screen hidden">
+  <div class="glass-card">
+
+    <div class="end-heart">❤️</div>
+
+    <h1>Love You Endlessly!</h1>
+
+    <p>
+      Happy 21st, wifey!
+
+      <br>
+
+      Stay blessed, stay crazy and never stop being you.
+    </p>
+
+    <br>
+
+    <p style="font-family:'Sacramento';font-size:2rem;color:#ffc3d2">
+      Forever your favourite human's favourite human ♡
+    </p>
+
+    <button class="btn" onclick="location.reload()">
+      Replay Our Story ↻
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+/* ==================================
+   CONFIGURATION
+================================== */
+
+const CORRECT_PASSWORD = "15122005";
+
+const photos = [
+  {src:"photo1.jpg",text:"My favourite girl ♡"},
+  {src:"photo2.jpg",text:"Partners in craziness 😂"},
+  {src:"photo3.jpg",text:"Best memories ❤️"},
+  {src:"photo4.jpg",text:"Forever wifey 🥹"}
+];
+
+/* ==================================
+   NAVIGATION
+================================== */
+
+function goTo(id) {
+
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+    s.classList.add("hidden");
+  });
+
+  const target = document.getElementById(id);
+
+  target.classList.remove("hidden");
+  target.classList.add("active");
+}
+
+function unlock() {
+
+  const entered = document.getElementById("password").value;
+
+  if(entered === CORRECT_PASSWORD) {
+
+    document.getElementById("error").textContent = "";
+
+    goTo("screen-welcome");
+
+  } else {
+
+    document.getElementById("error").textContent =
+      "Oops! Wrong password. Try again ❤️";
+
+    document.getElementById("password").value = "";
+
+  }
+}
+
+document.getElementById("password").addEventListener("keydown",e => {
+  if(e.key === "Enter") unlock();
+});
+
+/* ==================================
+   MUSIC
+================================== */
+
+const audio = document.getElementById("bgm");
+let isPlaying = false;
+
+async function toggleMusic() {
+
+  if(isPlaying) {
+
+    audio.pause();
+    isPlaying = false;
+
+    document.getElementById("musicButton").textContent = "🎵";
+
+  } else {
+
+    try {
+
+      await audio.play();
+      isPlaying = true;
+
+      document.getElementById("musicButton").textContent = "🎶";
+
+    } catch(e) {
+
+      console.log("Music playback unavailable",e);
+
+    }
+  }
+}
+
+/* ==================================
+   COUNTDOWN
+================================== */
+
+function startCountdown() {
+
+  let count = 3;
+
+  const el = document.getElementById("count-num");
+
+  goTo("screen-countdown");
+
+  el.textContent = count;
+
+  const timer = setInterval(() => {
+
+    count--;
+
+    if(count > 0) {
+
+      el.textContent = count;
+
+    } else {
+
+      clearInterval(timer);
+      goTo("screen-gift");
+
+    }
+
+  },1000);
+}
+
+/* ==================================
+   GIFT
+================================== */
+
+function openGift() {
+
+  const box = document.getElementById("giftbox");
+
+  box.classList.add("shake");
+
+  setTimeout(() => {
+
+    fireConfetti();
+    goTo("screen-cake");
+
+  },1200);
+}
+
+/* ==================================
+   CAKE
+================================== */
+
+let candleBlown = false;
+
+function blowCandle() {
+
+  if(candleBlown) return;
+
+  candleBlown = true;
+
+  document.getElementById("flame").classList.add("out");
+
+  document.getElementById("wish-text").innerHTML =
+    "<p>✨ Wish Granted! ✨</p><p>May Allah fulfil all your beautiful wishes. 🤍</p>";
+
+  fireConfetti();
+
+  setTimeout(() => {
+
+    goTo("screen-wish");
+
+  },2500);
+}
+
+/* ==================================
+   PHOTO GALLERY
+================================== */
+
+let photoIndex = 0;
+
+function nextPhoto() {
+
+  photoIndex++;
+
+  if(photoIndex >= photos.length) {
+
+    goTo("screen-videos");
+    return;
+
+  }
+
+  const img = document.getElementById("photo-img");
+  const caption = document.getElementById("photo-caption");
+
+  img.style.opacity = 0;
+
+  setTimeout(() => {
+
+    img.src = photos[photoIndex].src;
+    caption.textContent = photos[photoIndex].text;
+    img.style.opacity = 1;
+
+    document.querySelector(".polaroid").style.transform =
+      `rotate(${Math.random()*6-3}deg)`;
+
+  },300);
+}
+
+/* ==================================
+   VIDEO PLAYBACK
+================================== */
+
+document.querySelectorAll(".video-card video").forEach(video => {
+
+  video.addEventListener("play",() => {
+
+    document.querySelectorAll(".video-card video").forEach(other => {
+
+      if(other !== video) other.pause();
+
+    });
+
+    if(isPlaying) {
+
+      audio.pause();
+      isPlaying = false;
+
+      document.getElementById("musicButton").textContent = "🎵";
+
+    }
+
+  });
+
+});
+
+/* ==================================
+   CONFETTI
+================================== */
+
+const canvasC = document.getElementById("canvas-confetti");
+const ctxC = canvasC.getContext("2d");
+
+let particles = [];
+let confettiRunning = false;
+
+function fireConfetti() {
+
+  for(let i=0;i<120;i++) {
+
+    particles.push({
+
+      x:window.innerWidth/2,
+      y:window.innerHeight/2,
+
+      vx:(Math.random()-.5)*18,
+      vy:(Math.random()-.5)*18,
+
+      color:`hsl(${Math.random()*360},100%,70%)`,
+
+      size:Math.random()*7+2,
+      life:100
+
+    });
+
+  }
+
+  if(!confettiRunning) {
+
+    confettiRunning = true;
+    animateConfetti();
+
+  }
+}
+
+function animateConfetti() {
+
+  ctxC.clearRect(0,0,canvasC.width,canvasC.height);
+
+  particles.forEach(p => {
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .35;
+    p.life--;
+
+    ctxC.fillStyle = p.color;
+    ctxC.fillRect(p.x,p.y,p.size,p.size);
+
+  });
+
+  particles = particles.filter(p => p.life>0);
+
+  if(particles.length) {
+
+    requestAnimationFrame(animateConfetti);
+
+  } else {
+
+    confettiRunning = false;
+    ctxC.clearRect(0,0,canvasC.width,canvasC.height);
+
+  }
+}
+
+/* ==================================
+   BACKGROUND STARS
+================================== */
+
+const canvasBg = document.getElementById("canvas-bg");
+const ctxBg = canvasBg.getContext("2d");
+
+let stars = [];
+
+function resize() {
+
+  const dpr = Math.min(window.devicePixelRatio || 1,2);
+
+  canvasBg.width = window.innerWidth*dpr;
+  canvasBg.height = window.innerHeight*dpr;
+
+  canvasC.width = window.innerWidth*dpr;
+  canvasC.height = window.innerHeight*dpr;
+
+  ctxBg.setTransform(dpr,0,0,dpr,0,0);
+  ctxC.setTransform(dpr,0,0,dpr,0,0);
+
+  stars = [];
+
+  for(let i=0;i<110;i++) {
+
+    stars.push({
+
+      x:Math.random()*window.innerWidth,
+      y:Math.random()*window.innerHeight,
+
+      r:Math.random()*1.8,
+      d:Math.random()*.5+.1
+
+    });
+
+  }
+}
+
+function animateBg() {
+
+  ctxBg.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  ctxBg.fillStyle="white";
+
+  stars.forEach(s => {
+
+    ctxBg.beginPath();
+    ctxBg.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctxBg.fill();
+
+    s.y -= s.d;
+
+    if(s.y<0) s.y=window.innerHeight;
+
+  });
+
+  requestAnimationFrame(animateBg);
+}
+
+window.addEventListener("resize",resize);
+
+resize();
+animateBg();
+
+</script>
+
+</body>
+</html>
