@@ -614,16 +614,6 @@ p {
         <p>Memory 02 🥹</p>
       </div>
 
-      <div class="video-card">
-        <video controls playsinline preload="metadata">
-          <source src="video3.mp4" type="video/mp4">
-          Your browser does not support video.
-        </video>
-        <p>Memory 03 😂</p>
-      </div>
-
-    </div>
-
     <button class="btn" onclick="goTo('screen-end')">
       One Last Thing ❤️
     </button>
@@ -693,6 +683,7 @@ function goTo(id) {
   target.classList.add("active");
 }
 
+
 function unlock() {
 
   const entered = document.getElementById("password").value;
@@ -700,6 +691,18 @@ function unlock() {
   if(entered === CORRECT_PASSWORD) {
 
     document.getElementById("error").textContent = "";
+
+    // Start background music automatically
+    audio.play().then(() => {
+
+      isPlaying = true;
+      document.getElementById("musicButton").textContent = "🎶";
+
+    }).catch(e => {
+
+      console.log("Music playback unavailable", e);
+
+    });
 
     goTo("screen-welcome");
 
@@ -713,9 +716,6 @@ function unlock() {
   }
 }
 
-document.getElementById("password").addEventListener("keydown",e => {
-  if(e.key === "Enter") unlock();
-});
 
 /* ==================================
    MUSIC
