@@ -15,7 +15,11 @@
   --bg:#120526;
 }
 
-* {margin:0;padding:0;box-sizing:border-box;}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 body {
   min-height:100vh;
@@ -32,6 +36,7 @@ body {
   height:100%;
   pointer-events:none;
 }
+
 #canvas-bg {z-index:-1;}
 #canvas-confetti {z-index:99;}
 
@@ -101,7 +106,9 @@ p {
   box-shadow:0 5px 20px rgba(255,111,174,.4);
 }
 
-.btn:active {transform:scale(.95);}
+.btn:active {
+  transform:scale(.95);
+}
 
 .music-btn {
   position:fixed;
@@ -177,7 +184,9 @@ p {
   50% {transform:translateY(-15px);}
 }
 
-.shake {animation:shake .4s infinite;}
+.shake {
+  animation:shake .4s infinite;
+}
 
 @keyframes shake {
   25% {transform:rotate(7deg);}
@@ -258,24 +267,65 @@ p {
   50% {transform:translateX(-50%) scale(1.2);}
 }
 
-.flame.out {opacity:0;pointer-events:none;}
+.flame.out {
+  opacity:0;
+  pointer-events:none;
+}
 
 /* BIRTHDAY WISH */
 
 .wish-card {
-  max-height:75vh;
+  max-height:70vh;
   overflow-y:auto;
-  text-align:left;
-  line-height:1.9;
+  text-align:center;
+  padding:15px;
+  line-height:2;
   font-size:1rem;
   color:#f5eaf5;
-  padding:10px 4px;
+  animation:floatWish 3s ease-in-out infinite;
 }
 
-.wish-card::-webkit-scrollbar {width:4px;}
+.wish-card::-webkit-scrollbar {
+  width:3px;
+}
+
 .wish-card::-webkit-scrollbar-thumb {
   background:#c988ff;
   border-radius:10px;
+}
+
+@keyframes floatWish {
+  0%,100% {
+    transform:translateY(0);
+  }
+  50% {
+    transform:translateY(-12px);
+  }
+}
+
+.wish-line {
+  opacity:0;
+  animation:wishAppear 1s ease forwards;
+  margin:18px 0;
+  line-height:1.8;
+}
+
+.wish-line:nth-child(1) {animation-delay:.5s;}
+.wish-line:nth-child(2) {animation-delay:2s;}
+.wish-line:nth-child(3) {animation-delay:3.5s;}
+.wish-line:nth-child(4) {animation-delay:5s;}
+.wish-line:nth-child(5) {animation-delay:6.5s;}
+.wish-line:nth-child(6) {animation-delay:8s;}
+
+@keyframes wishAppear {
+  from {
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 /* PHOTOS */
@@ -351,74 +401,19 @@ p {
 }
 
 @media(max-height:650px) {
-  .glass-card {padding:20px;}
-  h1,h2 {font-size:2.5rem;}
-  .cake-container {transform:scale(.85);margin:5px auto;}
-}
-
-/* FLOATING BIRTHDAY WISH */
-
-.wish-card {
-  max-height: 65vh;
-  overflow-y: auto;
-  text-align: center;
-  padding: 15px;
-  line-height: 2;
-  font-size: 1rem;
-  animation: floatWish 3s ease-in-out infinite;
-}
-
-@keyframes floatWish {
-  0%, 100% {
-    transform: translateY(0);
+  .glass-card {
+    padding:20px;
   }
-  50% {
-    transform: translateY(-12px);
+
+  h1,h2 {
+    font-size:2.5rem;
+  }
+
+  .cake-container {
+    transform:scale(.85);
+    margin:5px auto;
   }
 }
-
-.wish-card::-webkit-scrollbar {
-  width: 3px;
-}
-
-.wish-card::-webkit-scrollbar-thumb {
-  background: #c988ff;
-  border-radius: 10px;
-}
-
-.wish-card {
-  max-height: 70vh;
-  overflow-y: auto;
-  text-align: center;
-  padding: 15px;
-}
-
-.wish-line {
-  opacity: 0;
-  animation: wishAppear 1s ease forwards;
-  margin: 18px 0;
-  line-height: 1.8;
-}
-
-.wish-line:nth-child(1) { animation-delay: 0.5s; }
-.wish-line:nth-child(2) { animation-delay: 2s; }
-.wish-line:nth-child(3) { animation-delay: 3.5s; }
-.wish-line:nth-child(4) { animation-delay: 5s; }
-.wish-line:nth-child(5) { animation-delay: 6.5s; }
-.wish-line:nth-child(6) { animation-delay: 8s; }
-
-@keyframes wishAppear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
 </style>
 </head>
 
@@ -548,16 +543,21 @@ p {
 
     <h1>For My Favourite Human ❤️</h1>
 
-    
-<div class="wish-card" id="wishCard">
-  <p class="wish-line">Happy Birthday to my favourite human! ❤️😭</p>
-  <p class="wish-line">May your life be filled with endless happiness, love, success and all the craziness you deserve.</p>
-  <p class="wish-line">May Allah fulfil all your beautiful dreams, bless you with endless happiness, protect you from every hardship and fill your life with love, peace and success.</p>
-  <p class="wish-line">May our friendship stay forever, even if our lesbian allegations never end! 😂😭❤️</p>
-  <p class="wish-line">Love u endlessly wifey..🥹</p>
-  <p class="wish-line">Happy Birthday, my girl! M, stay blessed, stay crazy and never change. Allah always keep you smiling. Ameen! 🤍</p>
-</div>
+    <div class="wish-card" id="wishCard">
 
+      <p class="wish-line">Happy Birthday to my favourite human! ❤️😭</p>
+
+      <p class="wish-line">May your life be filled with endless happiness, love, success and all the craziness you deserve.</p>
+
+      <p class="wish-line">May Allah fulfil all your beautiful dreams, bless you with endless happiness, protect you from every hardship and fill your life with love, peace and success.</p>
+
+      <p class="wish-line">May our friendship stay forever, even if our lesbian allegations never end! 😂😭❤️</p>
+
+      <p class="wish-line">Love u endlessly wifey..🥹</p>
+
+      <p class="wish-line">Happy Birthday, my girl! M, stay blessed, stay crazy and never change. Allah always keep you smiling. Ameen! 🤍</p>
+
+    </div>
 
     <button class="btn" onclick="goTo('screen-gallery')">
       Our Memories 📸
@@ -596,6 +596,8 @@ p {
 
     <p>A few moments worth watching again and again.</p>
 
+    <!-- TWO VIDEOS ONLY -->
+
     <div class="video-list">
 
       <div class="video-card">
@@ -614,11 +616,16 @@ p {
         <p>Memory 02 🥹</p>
       </div>
 
+    </div>
+
+    <!-- BUTTON OUTSIDE VIDEO SCROLL AREA -->
+
     <button class="btn" onclick="goTo('screen-end')">
       One Last Thing ❤️
     </button>
 
   </div>
+
 </div>
 
 <!-- FINAL SCREEN -->
@@ -679,10 +686,57 @@ function goTo(id) {
 
   const target = document.getElementById(id);
 
+  if(!target) return;
+
   target.classList.remove("hidden");
   target.classList.add("active");
 }
 
+/* ==================================
+   MUSIC
+================================== */
+
+const audio = document.getElementById("bgm");
+let isPlaying = false;
+
+async function playMusic() {
+
+  try {
+
+    await audio.play();
+
+    isPlaying = true;
+    document.getElementById("musicButton").textContent = "🎶";
+
+  } catch(e) {
+
+    isPlaying = false;
+    document.getElementById("musicButton").textContent = "🎵";
+
+    console.log("Music playback unavailable",e);
+
+  }
+}
+
+async function toggleMusic() {
+
+  if(isPlaying) {
+
+    audio.pause();
+    isPlaying = false;
+
+    document.getElementById("musicButton").textContent = "🎵";
+
+  } else {
+
+    await playMusic();
+
+  }
+}
+
+/* ==================================
+   PASSWORD UNLOCK
+================================== */
 
 function unlock() {
 
@@ -692,17 +746,8 @@ function unlock() {
 
     document.getElementById("error").textContent = "";
 
-    // Start background music automatically
-    audio.play().then(() => {
-
-      isPlaying = true;
-      document.getElementById("musicButton").textContent = "🎶";
-
-    }).catch(e => {
-
-      console.log("Music playback unavailable", e);
-
-    });
+    // Start music after successful unlock
+    playMusic();
 
     goTo("screen-welcome");
 
@@ -716,39 +761,11 @@ function unlock() {
   }
 }
 
+document.getElementById("password").addEventListener("keydown",e => {
 
-/* ==================================
-   MUSIC
-================================== */
+  if(e.key === "Enter") unlock();
 
-const audio = document.getElementById("bgm");
-let isPlaying = false;
-
-async function toggleMusic() {
-
-  if(isPlaying) {
-
-    audio.pause();
-    isPlaying = false;
-
-    document.getElementById("musicButton").textContent = "🎵";
-
-  } else {
-
-    try {
-
-      await audio.play();
-      isPlaying = true;
-
-      document.getElementById("musicButton").textContent = "🎶";
-
-    } catch(e) {
-
-      console.log("Music playback unavailable",e);
-
-    }
-  }
-}
+});
 
 /* ==================================
    COUNTDOWN
@@ -874,6 +891,7 @@ document.querySelectorAll(".video-card video").forEach(video => {
 
     });
 
+    // Pause background music while a video plays
     if(isPlaying) {
 
       audio.pause();
@@ -928,7 +946,7 @@ function fireConfetti() {
 
 function animateConfetti() {
 
-  ctxC.clearRect(0,0,canvasC.width,canvasC.height);
+  ctxC.clearRect(0,0,window.innerWidth,window.innerHeight);
 
   particles.forEach(p => {
 
@@ -951,7 +969,8 @@ function animateConfetti() {
   } else {
 
     confettiRunning = false;
-    ctxC.clearRect(0,0,canvasC.width,canvasC.height);
+
+    ctxC.clearRect(0,0,window.innerWidth,window.innerHeight);
 
   }
 }
